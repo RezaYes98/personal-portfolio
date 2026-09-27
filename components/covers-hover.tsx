@@ -15,9 +15,10 @@ interface CoversHoverProps {
 /**
  * Hover-follow cover preview wrapping the case-study list rows.
  * Caller renders rows with data-cover-index={i}; this component provides
- * the mousemove container + floating 320x200 preview.
+ * the mousemove container + floating 640x280 preview.
  * rAF-lerped follow (no new package, §12 precedent), transform/opacity
- * only, hidden on touch + reduced-motion, preview aria-hidden decorative.
+ * only, clamped to viewport with 16px inset, hidden on touch +
+ * reduced-motion, preview aria-hidden decorative.
  */
 export function CoversHover({ items, children }: CoversHoverProps) {
   const listRef = useRef<HTMLDivElement>(null)
@@ -44,9 +45,20 @@ export function CoversHover({ items, children }: CoversHoverProps) {
     let raf = 0
     let visible = false
 
+    const inset = 16
+    const halfW = 320
+    const halfH = 140
     const render = () => {
-      x += (tx - x) * 0.16
-      y += (ty - y) * 0.16
+      const cx = Math.max(
+        halfW + inset,
+        Math.min(window.innerWidth - halfW - inset, tx),
+      )
+      const cy = Math.max(
+        halfH + inset,
+        Math.min(window.innerHeight - halfH - inset, ty),
+      )
+      x += (cx - x) * 0.16
+      y += (cy - y) * 0.16
       float.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -58%) scale(${visible ? 1 : 0.92})`
       raf = requestAnimationFrame(render)
     }
@@ -60,7 +72,7 @@ export function CoversHover({ items, children }: CoversHoverProps) {
     const show = (index: number) => {
       visible = true
       float.style.opacity = '1'
-      strip.style.transform = `translateY(${-index * 200}px)`
+      strip.style.transform = `translateY(${-index * 280}px)`
     }
 
     const hide = () => {
@@ -104,18 +116,18 @@ export function CoversHover({ items, children }: CoversHoverProps) {
         aria-hidden="true"
         className="covers-float pointer-events-none fixed left-0 top-0 z-50 hidden opacity-0 md:block"
       >
-        <div className="h-[200px] w-[320px] overflow-hidden rounded-xl border border-[#333] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.45)]">
+        <div className="h-[280px] w-[640px] overflow-hidden rounded-xl border border-[#333] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.45)]">
           <div ref={stripRef} className="covers-strip flex flex-col">
             {items.map((item) => (
               <img
                 key={item.imageSrc}
                 src={item.imageSrc}
                 alt=""
-                width={320}
-                height={200}
+                width={640}
+                height={280}
                 loading="lazy"
                 draggable={false}
-                className="h-[200px] w-[320px] shrink-0 select-none"
+                className="h-[280px] w-[640px] shrink-0 select-none"
               />
             ))}
           </div>
