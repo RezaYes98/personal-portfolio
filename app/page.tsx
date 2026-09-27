@@ -67,7 +67,7 @@ export default function HomePage() {
             return (
               <div key={slug} data-cover-index={i}>
               <Reveal index={3 + i}>
-                <article className="card-study">
+                <article className="card-study transition-colors duration-200 hover:bg-stone">
                   <a
                     href={href}
                     {...(isExternal
