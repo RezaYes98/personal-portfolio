@@ -71,19 +71,25 @@ export function CoversHover({ items, children }: CoversHoverProps) {
     const cleanups: Array<() => void> = []
     rows.forEach((row) => {
       const index = Number(row.dataset.coverIndex ?? 0)
-      const enter = () => show(index)
+      const enter = (e: MouseEvent) => {
+        tx = e.clientX
+        ty = e.clientY
+        x = tx
+        y = ty
+        show(index)
+      }
       row.addEventListener('mouseenter', enter)
+      row.addEventListener('mousemove', onMove)
       row.addEventListener('mouseleave', hide)
       cleanups.push(() => {
         row.removeEventListener('mouseenter', enter)
+        row.removeEventListener('mousemove', onMove)
         row.removeEventListener('mouseleave', hide)
       })
     })
-    list.addEventListener('mousemove', onMove)
 
     return () => {
       cancelAnimationFrame(raf)
-      list.removeEventListener('mousemove', onMove)
       cleanups.forEach((fn) => fn())
     }
   }, [items.length])
