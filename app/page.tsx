@@ -1,7 +1,16 @@
 import Link from 'next/link'
+import { CoversHover } from '@/components/covers-hover'
 import { Reveal } from '@/components/reveal'
 import { getCaseStudies } from '@/lib/markdown'
 import { format } from 'date-fns'
+
+const COVERS: Record<string, string> = {
+  'merchant-payments-platform': '/covers/merchant-cover.svg',
+  'pjp2-compliance': '/covers/pjp-cover.svg',
+  'disbursement-scaling': '/covers/disbursement-cover.svg',
+  'e-wallet-integration': '/covers/ewallet-cover.svg',
+  'refunds-experience': '/covers/refunds-cover.svg',
+}
 
 export default function HomePage() {
   const caseStudies = getCaseStudies()
@@ -44,15 +53,21 @@ export default function HomePage() {
         <Reveal index={2}>
           <h2 className="t-page mb-8">Case Studies</h2>
         </Reveal>
-        <div className="space-y-8">
+        <CoversHover
+          items={caseStudies.map((cs) => ({
+            imageSrc: COVERS[cs.slug] ?? '/covers/merchant-cover.svg',
+            alt: '',
+          }))}
+        >
           {caseStudies.map((caseStudy, i) => {
             const { frontmatter, slug } = caseStudy
             const href = frontmatter.external_url || `/case-studies/${slug}`
             const isExternal = !!frontmatter.external_url
 
             return (
-              <Reveal key={slug} index={3 + i}>
-                <article className="card-study">
+              <div key={slug} data-cover-index={i}>
+              <Reveal index={3 + i}>
+                <article className="card-study transition-colors duration-200 hover:bg-stone">
                   <a
                     href={href}
                     {...(isExternal
@@ -79,9 +94,10 @@ export default function HomePage() {
                   </a>
                 </article>
               </Reveal>
+              </div>
             )
           })}
-        </div>
+        </CoversHover>
       </section>
     </div>
   )
