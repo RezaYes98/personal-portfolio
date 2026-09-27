@@ -200,4 +200,14 @@
   [data-base-ui-portal] .backdrop-cream[data-ending-style] {
     opacity: 0;
   }
+
+  .covers-float {
+    transition:
+      opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .covers-strip {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
