@@ -21,7 +21,7 @@ export default function ArticlesPage() {
             const { frontmatter, slug } = article
 
             return (
-              <article key={slug} className="card-study">
+              <article key={slug} className="card-study transition-colors duration-200 hover:bg-stone">
                 <Link href={`/articles/${slug}`} className="group block">
                   <div className="mb-2 flex items-baseline justify-between gap-4">
                     <h2 className="t-card-title text-ink">

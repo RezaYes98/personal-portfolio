@@ -21,7 +21,7 @@ export default function CaseStudiesPage() {
           const isExternal = !!frontmatter.external_url
 
           return (
-            <article key={slug} className="card-study">
+            <article key={slug} className="card-study transition-colors duration-200 hover:bg-stone">
               <a
                 href={href}
                 {...(isExternal
