@@ -654,15 +654,21 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
     fringe.geometry.setDrawRange(0, Math.floor(clamp(p) * NX) * 6)
   }
 
+  let sized = ''
   function layout() {
     const view = el.getBoundingClientRect()
     const box = stageEl.getBoundingClientRect()
     const { width: w, height: h } = view
     if (!w || !h) return
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
-    renderer.setSize(w, h, false)
+    // Resizing clears the canvas, so skip it when only the stage has moved.
+    const ratio = Math.min(devicePixelRatio, 2)
+    if (`${w}x${h}@${ratio}` !== sized) {
+      sized = `${w}x${h}@${ratio}`
+      renderer.setPixelRatio(ratio)
+      renderer.setSize(w, h, false)
+    }
     camera.aspect = w / h
-    const px = Math.min(box.height * (innerWidth < 860 ? 0.72 : 0.68), 580, box.width * 0.72 * (H / W))
+    const px = Math.min(box.height * (innerWidth < 860 ? 0.72 : 0.68), 580, box.width * 0.62 * (H / W))
     const viewH = (H * h) / px
     const dist = viewH / 2 / Math.tan((camera.fov * Math.PI) / 360)
     camera.position.set(0, 0, dist)
@@ -865,6 +871,9 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
   addEventListener('pointerup', release, { signal })
   addEventListener('pointercancel', release, { signal })
   addEventListener('resize', layout, { signal })
+  // The stage also changes width when the case study list opens or closes.
+  const stageSize = new ResizeObserver(layout)
+  stageSize.observe(stageEl)
   el.addEventListener('webglcontextlost', () => {
     const card = state === 'open' || state === 'turning' ? at : -1
     destroy()
@@ -934,6 +943,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
     dead = true
     abort.abort()
     seen.disconnect()
+    stageSize.disconnect()
     cancelAnimationFrame(raf)
     tweens.clear()
     scene.traverse((o) => {

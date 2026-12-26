@@ -161,8 +161,8 @@ export function PackViewer({ pack, title, description, next }: PackViewerProps) 
         </style>
       </noscript>
 
-      <Link href="/case-studies" className="pack-back pill bg-taupe text-ink hover:bg-stone">
-        ← Case studies
+      <Link href="/" className="pack-back pill bg-taupe text-ink hover:bg-stone">
+        ← Home
       </Link>
 
       <div ref={stage} className="pack-stage" />
@@ -217,8 +217,8 @@ export function PackViewer({ pack, title, description, next }: PackViewerProps) 
                       Next case study: {next.name}
                     </Link>
                   )}
-                  <Link href="/case-studies" className={link}>
-                    All case studies
+                  <Link href="/" className={link}>
+                    Home
                   </Link>
                 </p>
               </footer>
