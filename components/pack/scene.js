@@ -96,14 +96,15 @@ const MOTIFS = {
     }
     return i === 1 ? [ring(0, 0)] : [ring(-84, 59), ring(84, -59)]
   },
-  check(i) {
+  // a magnifier, not a tick: the submission is under review, not approved
+  lens(i) {
     const ring = new Path2D()
-    ring.arc(0, 0, 205, -Math.PI * 0.4, -Math.PI * 0.4 + [0.7, 1.3, 2, 2][i] * Math.PI)
-    const tick = new Path2D()
-    tick.moveTo(-88, 6)
-    tick.lineTo(-22, 72)
-    tick.lineTo(96, -62)
-    return i < 2 ? [ring] : [ring, tick]
+    const a = Math.PI / 4
+    ring.arc(-42, -42, 158, a, a + [0.8, 1.4, 2, 2][i] * Math.PI)
+    const handle = new Path2D()
+    handle.moveTo(84, 84)
+    handle.lineTo(200, 200)
+    return i < 2 ? [ring] : [ring, handle]
   },
   fork(i) {
     const p = new Path2D()
@@ -135,7 +136,7 @@ const MOTIFS = {
     return i === 3 ? [out, back, outHead, backHead] : [out, back]
   },
 }
-const TUBE = { loop: 84, link: 62, check: 66, fork: 58, trip: 70 }
+const TUBE = { loop: 84, link: 62, lens: 70, fork: 58, trip: 70 }
 
 export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost }) {
   const { inter, mono } = fonts

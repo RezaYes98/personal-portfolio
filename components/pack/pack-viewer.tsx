@@ -26,7 +26,7 @@ export function PackViewer({ pack, title, description, next }: PackViewerProps) 
   const openButton = useRef<HTMLButtonElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
   const handOff = useRef(false)
-  // -1 is the sealed pack; otherwise the card on top
+  // -1 is the sealed pack, otherwise the card on top
   const [card, setCard] = useState(-1)
   const [mode, setMode] = useState<'loading' | '3d' | 'text'>('loading')
   const [touch, setTouch] = useState(false)
@@ -89,8 +89,8 @@ export function PackViewer({ pack, title, description, next }: PackViewerProps) 
     else setCard(-1)
   }, [])
 
-  // when a control the visitor used disappears, hand focus to its replacement;
-  // tearing by hand never touched a control, so it moves nothing
+  // When a control the visitor used disappears, hand focus to its replacement.
+  // Tearing by hand never touched a control, so it moves nothing.
   useEffect(() => {
     if (!handOff.current) return
     handOff.current = false

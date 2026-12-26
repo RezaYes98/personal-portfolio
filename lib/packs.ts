@@ -1,8 +1,8 @@
 /**
  * Card packs, one per case study. Every line is condensed from the matching
- * file in content/case-studies; nothing here may say more than the study does.
+ * file in content/case-studies. Nothing here may say more than the study does.
  */
-export type PackMotif = 'link' | 'check' | 'fork' | 'trip' | 'loop'
+export type PackMotif = 'link' | 'lens' | 'fork' | 'trip' | 'loop'
 
 export interface PackCard {
   kicker: string
@@ -35,11 +35,11 @@ export const packs: Pack[] = [
         kicker: 'The problem',
         big: 'One-shot tool',
         line: 'Type in an amount, generate a link, send it.',
-        head: 'Payment Link started as a one-shot tool',
+        head: 'It had to grow without getting harder to use',
         facts: [
           ['Repeat billing', 'Merchants bill the same items repeatedly.'],
           ['Teams', 'Merchants run multi-person teams.'],
-          ['Own systems', 'They wanted to generate links outside the dashboard.'],
+          ['Own systems', 'They increasingly wanted to generate links from these.'],
         ],
       },
       {
@@ -48,16 +48,16 @@ export const packs: Pack[] = [
         line: 'A product is a template, not a source of truth.',
         head: 'Editing a product never rewrites a sent invoice',
         facts: [
+          ['Why', 'Merchants re-typed the same item details on every link.'],
           ['Select', 'A product copies a snapshot into the invoice.'],
-          ['Edit', 'Invoices already sent to customers stay as they were.'],
-          ['Cut', 'Images, categories, variants, inventory, tax, and storefront.'],
+          ['Cut', 'Left out of the MVP: images, categories, variants, inventory, tax, and storefront.'],
         ],
       },
       {
         kicker: 'The result',
         big: 'A platform',
         line: 'From a link generator to something merchants integrate with.',
-        head: 'From a link generator to a platform',
+        head: 'Larger merchants can generate links from their own systems',
         facts: [
           ['Live', 'Invoicing and hosted checkout, in production.'],
           ['10+', 'Platform specs owned: checkout, API, roles, exports.'],
@@ -72,7 +72,7 @@ export const packs: Pack[] = [
         facts: [
           ['Reuse', 'Product reuse rate.'],
           ['API share', 'The share of links generated through the API.'],
-          ['Support', 'Fewer tickets after the time-limit split.'],
+          ['Support', 'Any drop in tickets after splitting the two time limits.'],
         ],
       },
     ],
@@ -83,24 +83,24 @@ export const packs: Pack[] = [
     company: 'Doitpay',
     year: '2025',
     color: '#2c55b0',
-    motif: 'check',
+    motif: 'lens',
     cards: [
       {
         kicker: 'The problem',
         big: 'Evidence gaps',
-        line: 'The system did not yet capture all the data audits expect.',
-        head: 'An early-stage product, a high bar for audit',
+        line: 'The system missed some data that audits typically expect.',
+        head: 'An early-stage company with a high audit bar',
         facts: [
           ['Flows', 'Still changing during the period.'],
           ['Evidence', 'Incomplete event capture and inconsistent identifiers.'],
-          ['Time', 'Tight timelines, extended by evidence readiness work.'],
+          ['Time', 'Tight, and extended by late submission timing and evidence work.'],
         ],
       },
       {
         kicker: 'The decision',
         big: 'Map the proof',
         line: 'Link each critical step to the evidence it should leave.',
-        head: 'Link each critical step to its evidence',
+        head: 'First, agree what counts as evidence',
         facts: [
           ['Standard', 'UI proof, API proof, or log proof, by scenario type.'],
           ['Map', 'Mark whether the evidence exists, and what to fix.'],
@@ -111,22 +111,22 @@ export const packs: Pack[] = [
         kicker: 'The result',
         big: 'Submitted',
         line: 'Submitted to Bank Indonesia and currently under review.',
-        head: 'Submitted, and currently under review',
+        head: 'Documentation, test strategy, and UAT evidence, packaged',
         facts: [
-          ['~6 months', 'From start to submission readiness.'],
-          ['7 modules', 'In the test strategy, from invoice to reporting.'],
+          ['~6 months', 'Approximate length of the initiative.'],
+          ['7 modules', 'In the test strategy, including invoice, payment, and fraud controls.'],
           ['3 methods', 'Debit card, virtual account, and e-wallet, in UAT.'],
         ],
       },
       {
-        kicker: 'The gap',
+        kicker: 'Next',
         big: 'By design',
         line: 'Evidence should not be assembled after the fact.',
         head: 'Make evidence consistent by design',
         facts: [
-          ['Payment Intents', 'One lifecycle across payment methods.'],
+          ['Payment Intents', 'Would give one lifecycle across payment methods.'],
           ['Traceability', 'From requirement to control, test case, and evidence.'],
-          ['Versions', 'Tagged flows, so reviewers see what changed.'],
+          ['Versions', 'Tag flows and evidence, so reviewers see what changed.'],
         ],
       },
     ],
@@ -141,13 +141,13 @@ export const packs: Pack[] = [
     cards: [
       {
         kicker: 'The problem',
-        big: 'One provider',
+        big: 'Provider risk',
         line: 'Reliability issues often come from depending on one provider.',
-        head: 'Money out, with a single point of failure',
+        head: 'Paying money out is high risk',
         facts: [
-          ['Limits', 'Provider limits fluctuate and balances are inconsistent.'],
+          ['Limits', 'Fluctuating limits and inconsistent balances are common causes too.'],
+          ['By hand', 'So is manual handling when exceptions happen.'],
           ['Coverage', 'Initial bank coverage was limited.'],
-          ['By hand', 'Exceptions needed manual handling.'],
         ],
       },
       {
@@ -156,7 +156,7 @@ export const packs: Pack[] = [
         line: 'Active, sufficient limit, sufficient balance, then priority.',
         head: 'Pick the provider the same way every time',
         facts: [
-          ['In order', 'Active, limit, balance, then priority.'],
+          ['Priority', 'High, medium, or low, checked last.'],
           ['Per business', 'Each rule can be switched on or off.'],
           ['Repeatable', 'Consistent selection means less firefighting.'],
         ],
@@ -165,15 +165,15 @@ export const packs: Pack[] = [
         kicker: 'The result',
         big: 'Live routing',
         line: 'Multi-provider routing is live.',
-        head: 'Multi-provider routing is live',
+        head: 'Routing steers away from providers that fail checks',
         facts: [
           ['Redundancy', 'One business can have multiple active providers.'],
-          ['Eligibility', 'Payouts avoid providers that fail the checks.'],
-          ['Exceptions', 'Pending, approval, and history, in one workflow.'],
+          ['On or off', 'Each provider can be set active or inactive.'],
+          ['Account match', 'The payout account must match the registered business account.'],
         ],
       },
       {
-        kicker: 'The gap',
+        kicker: 'Next',
         big: 'Show the why',
         line: 'The admin UI should explain which provider was selected.',
         head: 'Routing should explain itself',
@@ -208,7 +208,7 @@ export const packs: Pack[] = [
         kicker: 'The decision',
         big: 'No polling',
         line: 'Provider callbacks and merchant webhooks instead.',
-        head: 'Confirm by webhook, without polling',
+        head: 'Polling can exhaust resources at scale',
         facts: [
           ['5 states', 'Created, pending, paid, failed, expired.'],
           ['Duplicates', 'Handled safely, with the final state written once.'],
@@ -218,8 +218,8 @@ export const packs: Pack[] = [
       {
         kicker: 'The result',
         big: 'One final state',
-        line: 'Verified callbacks and reliable webhook delivery.',
-        head: 'Every payment converges on one final state',
+        line: 'Verified callbacks, and webhooks that retry.',
+        head: 'Designed so each payment reaches one final state',
         facts: [
           ['1 call', 'Creates the payment and returns the redirect.'],
           ['Verified', 'Callback authenticity and payload integrity.'],
@@ -227,9 +227,9 @@ export const packs: Pack[] = [
         ],
       },
       {
-        kicker: 'The gap',
+        kicker: 'Next',
         big: 'Show the trail',
-        line: 'Merchants need a timeline for each transaction.',
+        line: 'I would give merchants a timeline for each transaction.',
         head: 'Make each transaction easier to debug',
         facts: [
           ['Record', 'A structured event for every status change.'],
@@ -265,7 +265,7 @@ export const packs: Pack[] = [
         head: 'We picked refunds by default',
         facts: [
           ['Stay stingy', 'Rejected. Workers already saw the policy as unfair.'],
-          ['Demand proof', 'Rejected. It tells workers we don\u2019t trust them.'],
+          ['Demand proof', "Rejected. It tells workers we don't trust them."],
           ['Default to yes', 'Picked. More refunds go out, for less ops time.'],
         ],
       },
@@ -288,7 +288,7 @@ export const packs: Pack[] = [
         facts: [
           ['~IDR 50M', 'A year in savings. An estimate, not a measurement.'],
           ['Retention', 'Not examined at launch. It rose ~5% after a later, significant policy change.'],
-          ['End of Q1', 'I left the team. The rollout numbers come from the team\u2019s tracking.'],
+          ['End of Q1', "I left the team. The rollout numbers come from the team's tracking."],
         ],
       },
     ],
