@@ -2,7 +2,21 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { packs } from '@/lib/packs'
+import merchant from '@/public/packs/merchant-payments-platform.png'
+import compliance from '@/public/packs/pjp2-compliance.png'
+import payouts from '@/public/packs/disbursement-scaling.png'
+import ewallet from '@/public/packs/e-wallet-integration.png'
+import refunds from '@/public/packs/refunds-experience.png'
 import './packs.css'
+
+// Imported, not referenced by path, so a redrawn pack gets a new URL.
+const images: Record<string, typeof merchant> = {
+  'merchant-payments-platform': merchant,
+  'pjp2-compliance': compliance,
+  'disbursement-scaling': payouts,
+  'e-wallet-integration': ewallet,
+  'refunds-experience': refunds,
+}
 
 export const metadata: Metadata = {
   title: 'Packs - Reza Nur',
@@ -18,10 +32,8 @@ export default function PacksPage() {
           <li key={pack.slug}>
             <Link href={`/packs/${pack.slug}`} className="block">
               <Image
-                src={`/packs/${pack.slug}.png`}
+                src={images[pack.slug]}
                 alt=""
-                width={480}
-                height={780}
                 sizes="(max-width: 859px) 45vw, 210px"
                 className="h-auto w-full"
               />
