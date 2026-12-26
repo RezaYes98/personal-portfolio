@@ -138,6 +138,34 @@ const MOTIFS = {
 }
 const TUBE = { loop: 84, link: 62, lens: 70, fork: 58, trip: 70 }
 
+// Drawings for the cards between the problem and the outcome: [tube width, path].
+const circle = (x, y, r) => `M${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}Z`
+const box = (x, y, w, h, r) =>
+  `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`
+const dot = (x, y) => `M${x} ${y}h.1`
+const ICONS = {
+  page: [46, box(-140, -195, 280, 390, 44), 'M-62 -95H62M-62 -15H62', 'M-62 100H62'],
+  clocks: [44, circle(-105, -75, 112), 'M-105 -135V-75H-62', circle(110, 85, 112), 'M110 25V85L72 122'],
+  copies: [48, box(-195, -195, 260, 260, 44), box(-65, -65, 260, 260, 44)],
+  code: [58, 'M-105 -125L-215 0L-105 125', 'M105 -125L215 0L105 125', 'M42 -165L-42 165'],
+  key: [54, circle(-115, 0, 92), 'M-23 0H215V78M125 0V62'],
+  route: [50, circle(-155, -135, 56), 'M-99 -135H95Q155 -135 155 -75V79', circle(155, 135, 56)],
+  list: [52, dot(-195, -130), dot(-195, 0), dot(-195, 130), 'M-95 -130H200M-95 0H200M-95 130H200'],
+  shield: [56, 'M0 -205L170 -140V10Q170 140 0 210Q-170 140 -170 10V-140Z', 'M0 -70V40'],
+  toggle: [54, box(-215, -115, 430, 230, 115), circle(100, 0, 44)],
+  filter: [54, 'M-205 -150H205', 'M-140 -50H140', 'M-75 50H75', dot(0, 150)],
+  alert: [54, 'M0 -185L205 165H-205Z', 'M0 -50V35', dot(0, 105)],
+  lock: [54, 'M-95 -35V-100A95 95 0 0 1 95 -100V-35', box(-160, -35, 320, 235, 44), dot(0, 82)],
+  dots: [76, dot(-210, 0), dot(-105, 0), dot(0, 0), dot(105, 0), dot(210, 0)],
+  signal: [60, dot(-150, 150), 'M-150 10A140 140 0 0 1 -10 150', 'M-150 -130A280 280 0 0 1 130 150'],
+  record: [48, box(-150, -195, 300, 390, 44), dot(-70, -95), dot(-70, 0), dot(-70, 95), 'M0 -95H75M0 0H75M0 95H75'],
+  phone: [50, box(-122, -210, 244, 420, 54), 'M-28 140H28'],
+  stairs: [58, 'M-215 165H-110V60H0V-45H110V-150H215'],
+  // drawn to scale: 53 against 47
+  bars: [92, 'M-95 180V-150', 'M95 180V-113'],
+}
+const iconPaths = (name) => ICONS[name].slice(1).map((d) => new Path2D(d))
+
 export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost }) {
   const { inter, mono } = fonts
   const color = pack.color
@@ -173,7 +201,8 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
     return size
   }
   const drawMotif = (g, i, x, y, scale) => {
-    const w = TUBE[pack.motif]
+    const icon = typeof i === 'string'
+    const w = icon ? ICONS[i][0] : TUBE[pack.motif]
     const dark = mix(color, '#000000', 0.42)
     const mid = mix(color, '#ffffff', 0.32)
     const light = mix(color, '#ffffff', 0.88)
@@ -181,7 +210,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
     g.translate(x, y)
     g.scale(scale, scale)
     g.lineCap = g.lineJoin = 'round'
-    for (const path of MOTIFS[pack.motif](i)) {
+    for (const path of icon ? iconPaths(i) : MOTIFS[pack.motif](i)) {
       if (i === 3) {
         g.lineCap = path.solid ? 'round' : 'butt'
         g.setLineDash(path.solid ? [] : [46, 32])
@@ -246,7 +275,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
         drawMotif(g, 2, w / 2, h * 0.6, 1.36)
         g.font = `400 34px ${mono}`
         g.fillText(`${pack.company}, ${pack.year}`, w / 2, h - 226)
-        g.fillText('Four cards', w / 2, h - 176)
+        g.fillText(`${cards.length} cards`, w / 2, h - 176)
       }
     }
     // crimped edge
@@ -300,7 +329,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
     g.lineWidth = 3
     g.strokeStyle = 'rgba(255,255,255,.17)'
     rings(g, CW / 2, 470, 300, 34, 9)
-    drawMotif(g, i, CW / 2, 490, 1)
+    drawMotif(g, d.art, CW / 2, 490, 1)
     g.restore()
     q.save()
     field(q)
@@ -335,6 +364,10 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
     g.fillText(line.trim(), 76, y)
     g.font = `400 30px ${mono}`
     g.fillText(`${pack.name}, ${pack.company}`, 76, CH - 68)
+    if (i === cards.length - 1) {
+      g.textAlign = 'right'
+      g.fillText('The end', CW - 76, CH - 68)
+    }
     return [c, m]
   }
   function cardBack() {
@@ -480,6 +513,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
   packGroup.add(fringe, stripGroup)
 
   const backTex = texture(cardBack())
+  let foilMap = null
   const cardMeshes = cards.map((_, i) => {
     const w = 1.9
     const h = 2.66
@@ -499,7 +533,8 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
     const ps = face.attributes.position
     for (let k = 0; k < uv.count; k++) uv.setXY(k, ps.getX(k) / w + 0.5, ps.getY(k) / h + 0.5)
     const [art, orm] = cardFace(i)
-    const o = texture(orm, false)
+    foilMap ??= texture(orm, false) // the foil is the same on every card
+    const o = foilMap
     const front = new THREE.Mesh(
       face,
       new THREE.MeshPhysicalMaterial({
@@ -537,10 +572,11 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
   let pTarget = 0
   let mouth = 0
   let state = 'sealed'
-  let order = cards.map((_, i) => i)
+  let at = 0 // the card on top. Cards before it have been read and put aside.
   let bodyDirty = true
   let drag = null
   let gen = 0
+  let queued = 0
   let last = 0
   let lastP = -1
   let raf = 0
@@ -641,8 +677,17 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
   }
 
   /* ---------- choreography ---------- */
-  const slot = (k) => ({ x: -0.3 + k * 0.26, y: -k * 0.02, z: 0.5 - k * 0.16, ry: 0.1, rz: 0.035 - k * 0.07, s: 1.2 - k * 0.035 })
-  const inPack = (k) => ({ x: 0, y: -0.16, z: 0.018 - k * 0.016, ry: Math.PI, rz: 0, s: 1 })
+  // The fan holds only the cards still to read, so it thins out toward the end.
+  const LAST = cards.length - 1
+  const spread = Math.min(1, 3 / LAST)
+  const ASIDE = { x: -7, y: 0.5, z: 1.2, ry: 0.7, rz: 0.35, s: 1.2 }
+  const slot = (i) => {
+    const k = (i - at) * spread
+    if (k < 0) return ASIDE
+    if (at === LAST) return { x: 0, y: 0, z: 0.5, ry: 0, rz: 0, s: 1.2 } // the last card stands alone
+    return { x: -0.3 + k * 0.26, y: -k * 0.02, z: 0.5 - k * 0.16, ry: 0.1, rz: 0.035 - k * 0.07, s: 1.2 - k * 0.035 }
+  }
+  const inPack = (k) => ({ x: 0, y: -0.16, z: 0.018 - k * 0.016 * spread, ry: Math.PI, rz: 0, s: 1 })
   const place = (m, s) => {
     m.position.set(s.x, s.y, s.z)
     m.rotation.set(0, s.ry, s.rz)
@@ -654,8 +699,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
   function seal(animate = true) {
     gen++
     tweens.clear()
-    p = pTarget = mouth = 0
-    order = cards.map((_, i) => i)
+    p = pTarget = mouth = at = queued = 0
     state = 'sealed'
     drag = null
     base.y = base.rot = 0
@@ -691,7 +735,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
       bodyDirty = true
     }, { ease: outBack })
     tween(0.8, (t) => {
-      cardMeshes.forEach((m, k) => { m.position.y = -0.16 + t * (1.62 - k * 0.09) })
+      cardMeshes.forEach((m, k) => { m.position.y = -0.16 + t * (1.62 - k * 0.09 * spread) })
     }, { delay: 0.14, ease: inOut })
     await tween(0.8, (t) => { base.y = -t * 0.75 }, { delay: 0.14, ease: inOut })
     if (g !== gen) return
@@ -707,34 +751,54 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
         const s = blend(a, b, t)
         s.z += Math.sin(Math.min(1, t) * Math.PI) * 0.9
         place(m, s)
-      }, { delay: 0.1 + k * 0.07 })
+      }, { delay: 0.1 + k * 0.07 * spread })
     }))
-    if (g === gen) state = 'open'
+    if (g === gen) ready()
   }
 
-  async function turn(dir) {
+  // Move to card n. Read cards leave to the left and come back from there.
+  async function go(n) {
     if (state !== 'open') return
+    if (n < 0 || n > LAST) {
+      nudge(n < 0 ? 1 : -1)
+      return
+    }
     state = 'turning'
     const g = gen
-    const mover = dir > 0 ? order[0] : order[order.length - 1]
-    order = dir > 0 ? [...order.slice(1), mover] : [mover, ...order.slice(0, -1)]
-    onCard(order[0])
-    await Promise.all(order.map((id, k) => {
-      const m = cardMeshes[id]
+    const from = at
+    at = n
+    onCard(at)
+    await Promise.all(cardMeshes.map((m, i) => {
       const a = read(m)
-      const b = slot(k)
-      return tween(0.55, (t) => {
-        const s = blend(a, b, t)
-        if (id === mover) {
-          const h = Math.sin(t * Math.PI)
-          s.x -= h * 2.5
-          s.ry += h * 0.75
-          s.rz += h * 0.12
-        }
-        place(m, s)
-      }, { ease: inOut })
+      const b = slot(i)
+      const returning = i < from && i >= at
+      m.visible = i >= Math.min(from, at)
+      return tween(0.6, (t) => place(m, blend(a, b, t)), {
+        delay: returning ? (from - 1 - i) * 0.06 : 0,
+        ease: returning ? outCubic : inOut,
+      })
     }))
-    if (g === gen) state = 'open'
+    if (g !== gen) return
+    cardMeshes.forEach((m, i) => { m.visible = i >= at })
+    ready()
+  }
+  // A press while cards are still moving waits for them instead of being lost.
+  function turn(dir) {
+    if (state === 'open') go(at + dir)
+    else if (state === 'turning' || state === 'opening') queued = dir
+  }
+  function ready() {
+    state = 'open'
+    const dir = queued
+    queued = 0
+    if (dir && at + dir >= 0 && at + dir <= LAST) go(at + dir)
+  }
+
+  // Past either end the card gives a little and settles back.
+  function nudge(dir) {
+    const m = cardMeshes[at]
+    const x = slot(at).x
+    if (!reduced) tween(0.35, (t) => { m.position.x = x + dir * Math.sin(t * Math.PI) * 0.16 }, { ease: linear })
   }
 
   /* ---------- input ---------- */
@@ -802,9 +866,9 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
   addEventListener('pointercancel', release, { signal })
   addEventListener('resize', layout, { signal })
   el.addEventListener('webglcontextlost', () => {
-    const at = state === 'open' || state === 'turning' ? order[0] : -1
+    const card = state === 'open' || state === 'turning' ? at : -1
     destroy()
-    onLost(at)
+    onLost(card)
   }, { signal })
   const seen = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
@@ -891,5 +955,5 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
   cardMeshes.forEach((m) => { m.visible = true })
   renderer.render(scene, camera)
   cardMeshes.forEach((m) => { m.visible = false })
-  return { open, turn, seal, destroy, debug: () => ({ state, p, order, frames, shadow }) }
+  return { open, turn, restart: () => go(0), seal, destroy, debug: () => ({ state, p, at, frames, shadow }) }
 }

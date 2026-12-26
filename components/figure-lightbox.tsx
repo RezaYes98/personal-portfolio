@@ -5,9 +5,12 @@ import { Dialog } from '@base-ui/react/dialog'
 export function FigureDialog({
   src,
   alt,
+  fluid,
 }: {
   src: string
   alt: string
+  /** Fit the column instead of the fixed 624px. Takes the image's own size. */
+  fluid?: { width: number; height: number }
 }) {
   const parsed = alt.match(/^(Fig\. \d+)([\s\S]*)$/)
   const title = parsed ? parsed[1] : 'Figure'
@@ -15,13 +18,14 @@ export function FigureDialog({
 
   return (
     <Dialog.Root>
-      <Dialog.Trigger className="block max-w-none cursor-zoom-in">
+      <Dialog.Trigger className={`block cursor-zoom-in ${fluid ? 'w-full' : 'max-w-none'}`}>
         <img
           src={src}
           alt={alt}
           loading="lazy"
-          width={624}
-          className="max-w-none"
+          width={fluid?.width ?? 624}
+          height={fluid?.height}
+          className={fluid ? 'h-auto w-full' : 'max-w-none'}
         />
       </Dialog.Trigger>
       <Dialog.Portal>
