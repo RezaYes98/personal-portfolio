@@ -99,7 +99,7 @@ The flow documentation became the source of truth that aligned Compliance, Engin
 - Evidence references using sanitized screenshots and sanitized API logs where appropriate
 - Defect references for deviations with resolution notes
 
-![UAT evidence pack](/case-studies/Screenshot%202026-01-17%20at%2019.37.13.png)
+![UAT evidence pack](/case-studies/uat-evidence-redacted.png)
 
 ## The hardest part and how I addressed it
 
