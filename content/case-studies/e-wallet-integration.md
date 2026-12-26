@@ -124,7 +124,7 @@ To support troubleshooting and audit evidence, I aligned on an evidence contract
 - Callback verification failures and mismatch detection
 - Dashboard level searchability by txn_id and provider_ref
 
-![Operations dashboard](/case-studies/image-20241115-085811.png)
+![E-wallet payment flow](/case-studies/image-20241115-085811.png)
 
 ## Results
 

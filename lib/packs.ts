@@ -91,7 +91,7 @@ export const packs: Pack[] = [
         head: 'It had to grow without getting harder to use',
         body: [
           "Payment Link is Doitpay's tool for merchants to collect payments: an invoice generator plus a hosted checkout page they send to customers. It started as a one-shot tool.",
-          "That's fine for an occasional invoice. Doitpay's real merchants needed infrastructure, without losing the simplicity that made it usable for non-technical teams.",
+          "That's fine for an occasional invoice. But the product had to grow from a feature into infrastructure, without losing the simplicity that made it usable for non-technical merchants.",
         ],
         facts: [
           ['Repeat billing', 'Merchants bill the same items repeatedly.'],
@@ -180,7 +180,7 @@ export const packs: Pack[] = [
         line: 'Access control for merchant teams.',
         art: 'key',
         head: 'As merchant teams grew, permissions mattered',
-        body: ['I reshaped access control for businesses where several people share one account.'],
+        body: ['I reshaped access control for multi-user merchant teams.'],
         facts: [
           ['Clear names', 'The misleading "Admin" role became "Operations".'],
           ['Consent', 'Asked for before someone is added to a business.'],
@@ -199,7 +199,7 @@ export const packs: Pack[] = [
         line: 'Merchants use it daily and integrate with it programmatically.',
         art: 2,
         head: 'From a single-purpose link generator to a platform',
-        body: ['Invoicing and hosted checkout are live in production. Each change removed a specific limit of the original tool.'],
+        body: ['Invoicing and hosted checkout are live in production.'],
         facts: [
           ['Products', 'Removed repetitive entry.'],
           ['Time controls', 'Removed a recurring support complaint.'],
@@ -277,12 +277,13 @@ export const packs: Pack[] = [
         facts: [
           ['Modules', 'Invoice, payment, dashboard, fraud detection controls, user management, and reporting.'],
           ['Internal control', 'Adjustment balance.'],
+          ['Operating model', 'Testing tools and ways of working were defined too.'],
         ],
         figure: {
           src: `${dir}Screenshot%202026-01-17%20at%2019.30.16.png`,
           width: 907,
           height: 518,
-          caption: 'Test cases by module, with positive and negative scenarios.',
+          caption: 'Test cases for merchant, admin, and API flows, positive and negative.',
         },
       },
       {
@@ -291,18 +292,40 @@ export const packs: Pack[] = [
         line: 'Volume spikes, odd hours, dormant merchants, and high-value payouts.',
         art: 'shield',
         head: 'Each fraud rule has a code, a condition, and a trigger',
-        body: [],
+        body: [
+          'Fraud detection controls were part of the test strategy. Two rules run in real time, one in a daily batch, and one 30 minutes before closing.',
+        ],
         facts: [
           ['VEL_SPIKE', "A sudden surge in a merchant's transaction volume, relative to its history and average amount. Real-time."],
           ['ODD_HOURS', 'Follows the VEL_SPIKE rules, using average times from history. Real-time.'],
           ['DORMANT', 'A merchant inactive for 6 months or more. Daily batch.'],
-          ['HIGH_VALUE_DISB', 'Payouts of IDR 500 million or more a day to the same beneficiary account. 30 minutes before closing.'],
+          ['HIGH_VALUE_DISB', 'Payouts to the same beneficiary account that add up to IDR 500 million or more in a day. 30 minutes before closing.'],
         ],
         figure: {
           src: `${dir}Screenshot%202026-01-17%20at%2019.32.52.png`,
           width: 631,
           height: 626,
           caption: 'Who is responsible, accountable, consulted, and informed for each fraud activity.',
+        },
+      },
+      {
+        kicker: 'UAT',
+        big: 'Evidence pack',
+        line: 'Scenarios and proof, prepared for audit review.',
+        art: 'record',
+        head: 'Every test case points to its evidence',
+        body: ['The goal was a set of UAT scenarios and an evidence pack that could withstand audit review.'],
+        facts: [
+          ['Coverage', 'Debit card, virtual account, and e-wallet flows, with positive and negative scenarios.'],
+          ['Scenario index', 'Links each test case to preconditions, steps, expected results, and actual results.'],
+          ['Evidence', 'Sanitized screenshots and API logs, where appropriate.'],
+          ['Defects', 'Deviations are referenced, with resolution notes.'],
+        ],
+        figure: {
+          src: `${dir}uat-evidence-redacted.png`,
+          width: 1016,
+          height: 319,
+          caption: 'UAT evidence pack: expected result, actual result, and status for each case. Form values covered.',
         },
       },
       {
@@ -315,16 +338,10 @@ export const packs: Pack[] = [
           'Some flows did not consistently generate what auditors typically expect, such as stable IDs, complete event logs, or reliable state transitions. I made three moves.',
         ],
         facts: [
-          ['Standardize', 'UI proof, API proof, or log proof, by scenario type.'],
+          ['Standardize', 'By scenario type, such as UI proof, API proof, and log proof.'],
           ['Map', 'Link each critical step to its expected evidence, then mark whether it exists and what needs fixing.'],
           ['Prioritize', 'Evidence gaps became a prioritized observability backlog.'],
         ],
-        figure: {
-          src: `${dir}uat-evidence-redacted.png`,
-          width: 1016,
-          height: 319,
-          caption: 'UAT evidence pack: expected result, actual result, and status for each case. Form values covered.',
-        },
       },
       {
         kicker: 'The outcome',
@@ -340,6 +357,7 @@ export const packs: Pack[] = [
           ['Payment Intents', 'Would give one lifecycle across payment methods, including asynchronous flows.'],
           ['Evidence by design', 'Make evidence a product requirement, not something assembled after the fact.'],
           ['Traceability', 'A matrix from requirement to control, test cases, and evidence.'],
+          ['Versions', 'Tag flows and evidence, so reviewers understand changes over time.'],
         ],
       },
     ],
@@ -381,7 +399,7 @@ export const packs: Pack[] = [
         art: 'toggle',
         head: 'Redundancy starts with configuration',
         body: [
-          'We shipped a configuration model where one business can have multiple active disbursement providers.',
+          'The configuration model that shipped lets one business have multiple active disbursement providers.',
           'It was the foundation for the reliability work, because routing could now shift based on provider readiness and capacity.',
         ],
         facts: [
@@ -410,6 +428,7 @@ export const packs: Pack[] = [
           ['2. Limit', 'Its limit covers the payout.'],
           ['3. Balance', 'Its balance covers the payout.'],
           ['4. Priority', 'High, medium, or low, among the providers left.'],
+          ['No match', 'If no provider is eligible, the router returns an error.'],
         ],
         figure: {
           src: `${dir}routing%20logic.png`,
@@ -425,7 +444,7 @@ export const packs: Pack[] = [
         art: 'alert',
         head: 'Payout exceptions are inevitable',
         body: [
-          'I designed an internal reconciliation workflow around how operations triage cases. It is meant to reduce time to resolution while keeping changes structured and reviewable.',
+          'The work included an internal reconciliation workflow, aligned to how operations triage cases. It is meant to reduce time to resolution while keeping changes structured and reviewable.',
         ],
         facts: [
           ['Three tabs', 'Pending Disbursement, Disbursement Approval, and Disbursement History.'],
@@ -435,7 +454,7 @@ export const packs: Pack[] = [
       {
         kicker: 'Policy and data',
         big: 'Account match',
-        line: 'Payouts go only to the registered business bank account.',
+        line: 'Payouts must go to the registered business bank account.',
         art: 'lock',
         head: 'Fewer ways to misdirect a payout',
         body: ['The payout bank account must match the registered business bank account. The policy reduces fraud and the room for operational error.'],
@@ -458,7 +477,7 @@ export const packs: Pack[] = [
         ],
         next: [
           ['Explain routing', 'Show which provider was selected and which rules applied.'],
-          ['Decision log', 'One routing record per payout attempt, for audit and debugging.'],
+          ['Decision log', 'One routing record per payout attempt, with correlation ID, selected provider, rule outcomes, and timestamps.'],
           ['Automation', 'Reconcile common mismatches automatically, and keep manual handling for true exceptions.'],
         ],
       },
@@ -584,7 +603,7 @@ export const packs: Pack[] = [
       ['Success metrics', 'Worker likelihood to continue and retention, and support cost per refund case'],
       ['Status', 'Shipped, the dominant refunds channel within 2 weeks of full rollout'],
     ],
-    note: "I can't show the graphs. That data stays with Kanggo.",
+    note: "I can't show the graphs. That data stays with Kanggo. Happy to describe the numbers at a high level.",
     cards: [
       {
         kicker: 'The problem',
@@ -597,7 +616,7 @@ export const packs: Pack[] = [
           'The only way to ask for a refund was to email support.',
         ],
         facts: [
-          ['Workers', "Didn't get refunded for many bad projects. They didn't feel Kanggo had their back."],
+          ['Workers', "Didn't get refunded for many bad projects, even some where the customer never viewed their response. The policy read as unfair."],
           ['Support agents', 'Felt they had to grant refunds even when the policy said no. Their performance reviews were tied to it.'],
           ['The company', 'Saw low likelihood to continue and high chargebacks. No central team owned refund evaluation.'],
         ],
@@ -664,7 +683,7 @@ export const packs: Pack[] = [
         body: ["I left the team at the end of Q1, so the rollout numbers come from the team's tracking."],
         facts: [
           ['~IDR 50M', 'A year in estimated savings. Small, because the company and the market were both early.'],
-          ['Retention', 'Not examined at launch. It rose ~5% after a later, significant policy change.'],
+          ['Retention', 'Not examined at launch. It rose ~5% after a later, significant policy change (price assurance).'],
         ],
         next: [
           ['Scope', 'Define the MVP with engineering earlier, before committing.'],

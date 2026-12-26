@@ -79,9 +79,9 @@ The flow documentation became the source of truth that aligned Compliance, Engin
 | **DORMANT** | Merchant inactive ≥ 6 months | Daily batch |
 | **HIGH_VALUE_DISB** | Cumulative disbursement transactions >= IDR 500 million/day to the same beneficiary account | 30 minutes before closing |
 
-![Fraud detection dashboard](/case-studies/Screenshot%202026-01-17%20at%2019.32.52.png)
+![Fraud detection responsibility table](/case-studies/Screenshot%202026-01-17%20at%2019.32.52.png)
 
-![FDS rule configuration](/case-studies/Screenshot%202026-01-17%20at%2019.30.16.png)
+![Test case table](/case-studies/Screenshot%202026-01-17%20at%2019.30.16.png)
 
 
 ### 3. UAT plan and evidence pack
