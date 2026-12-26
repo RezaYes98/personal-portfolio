@@ -1,6 +1,8 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Reveal } from '@/components/reveal'
 import { getCaseStudies } from '@/lib/markdown'
+import { packImages } from '@/lib/pack-images'
 import { format } from 'date-fns'
 
 export default function HomePage() {
@@ -44,39 +46,43 @@ export default function HomePage() {
         <Reveal index={2}>
           <h2 className="t-page mb-8">Case Studies</h2>
         </Reveal>
-        <div className="space-y-8">
+        <div className="space-y-4 sm:space-y-6">
           {caseStudies.map((caseStudy, i) => {
             const { frontmatter, slug } = caseStudy
             const href = frontmatter.external_url || `/case-studies/${slug}`
             const isExternal = !!frontmatter.external_url
+            const image = packImages[slug]
 
             return (
               <Reveal key={slug} index={3 + i}>
-                <article className="card-study transition-colors duration-200 hover:bg-stone">
-                  <a
+                <article className="group card-study card-pack transition-colors duration-200 hover:bg-stone">
+                  <Link
                     href={href}
                     {...(isExternal
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className="group block"
+                    className="flex items-center gap-4 rounded-[20px] p-4 sm:gap-6 sm:p-6"
                   >
-                    <div className="mb-2 flex items-baseline justify-between gap-4">
-                      <h3 className="t-card-title text-ink">
-                        {frontmatter.title}
-                      </h3>
-                      <time className="t-micro shrink-0 text-smoke">
+                    {image && (
+                      <Image
+                        src={image}
+                        alt=""
+                        sizes="(max-width: 639px) 96px, 128px"
+                        className="card-pack-image h-auto w-24 shrink-0 sm:w-32"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <time className="t-micro mb-2 block text-smoke">
                         {format(new Date(frontmatter.date), 'MMM yyyy')}
                       </time>
-                    </div>
-                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="t-card-title mb-2 text-ink">
+                        {frontmatter.title}
+                      </h3>
                       <p className="t-card-desc text-smoke">
                         {frontmatter.description}
                       </p>
-                      <span className="shrink-0 text-smoke transition-colors group-hover:text-graphite">
-                        →
-                      </span>
                     </div>
-                  </a>
+                  </Link>
                 </article>
               </Reveal>
             )
