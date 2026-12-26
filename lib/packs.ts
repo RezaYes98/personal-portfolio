@@ -444,7 +444,7 @@ export const packs: Pack[] = [
         art: 'alert',
         head: 'Payout exceptions are inevitable',
         body: [
-          'The work included an internal reconciliation workflow, aligned to how operations triage cases. It is meant to reduce time to resolution while keeping changes structured and reviewable.',
+          'An internal reconciliation workflow shipped, aligned to how operations triage cases. It reduces time to resolution while keeping changes structured and reviewable.',
         ],
         facts: [
           ['Three tabs', 'Pending Disbursement, Disbursement Approval, and Disbursement History.'],

@@ -79,7 +79,7 @@ This created the foundation for reliability improvements by allowing routing to 
 
 **Objective:** Provide a safe way to resolve exceptions and correct transaction status when needed.
 
-**What shipped or designed:**
+**What shipped:**
 
 - An internal reconciliation workflow aligned to how operations triage cases
 - Three tabs that represent the lifecycle of manual handling
