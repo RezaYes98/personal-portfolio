@@ -61,11 +61,19 @@ export function PackViewer({ pack, title, description, next }: PackViewerProps) 
       if (process.env.NODE_ENV !== 'production') Object.assign(window, { __pack: scene.current })
       setMode('3d')
     }
-    start().catch(() => {
-      if (!cancelled) setMode('text')
-    })
+    // A download that hangs never rejects, so give up on 3D after a while.
+    const giveUp = setTimeout(() => {
+      cancelled = true
+      setMode('text')
+    }, 4000)
+    start()
+      .catch(() => {
+        if (!cancelled) setMode('text')
+      })
+      .finally(() => clearTimeout(giveUp))
     return () => {
       cancelled = true
+      clearTimeout(giveUp)
       scene.current?.destroy()
       scene.current = null
     }

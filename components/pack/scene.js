@@ -504,7 +504,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
       face,
       new THREE.MeshPhysicalMaterial({
         map: texture(art), roughnessMap: o, metalnessMap: o, roughness: 1, metalness: 1,
-        iridescenceMap: o, iridescence: 0.75, iridescenceIOR: 1.5, iridescenceThicknessRange: [180, 520],
+        iridescenceMap: o, iridescence: 0.75, iridescenceIOR: 1.5, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 520,
         clearcoat: 0.22, clearcoatRoughness: 0.3,
       }),
     )
@@ -751,6 +751,7 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
   const over = (q) => Math.abs(q.x) < W / 2 + 0.15 && Math.abs(q.y) < H / 2 + 0.2
 
   el.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return
     const q = local(e)
     if (!over(q)) return
     drag = { x: q.x, sx: e.clientX, sy: e.clientY, moved: false, p0: p, top: q.y > GRAB, open: state === 'open' }
@@ -884,5 +885,11 @@ export function createPack(host, stageEl, { pack, fonts, reduced, onCard, onLost
 
   seal(false)
   layout()
+  // Draw the cards once, unseen inside the pack, so their textures and shaders
+  // are ready before the first tear instead of loading in the middle of it.
+  textures.forEach((t) => renderer.initTexture(t))
+  cardMeshes.forEach((m) => { m.visible = true })
+  renderer.render(scene, camera)
+  cardMeshes.forEach((m) => { m.visible = false })
   return { open, turn, seal, destroy, debug: () => ({ state, p, order, frames, shadow }) }
 }
